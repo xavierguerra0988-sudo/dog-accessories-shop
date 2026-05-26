@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
+import API_URL from '../config';
 
 const AdminPanel = ({ onNavigate }) => {
   const { user } = useAuth();
@@ -29,17 +30,17 @@ const AdminPanel = ({ onNavigate }) => {
     setLoading(true);
     try {
       if (activeTab === 'stats') {
-        const res = await fetch('http://localhost:5000/api/admin/stats', {
+        const res = await fetch(`${API_URL}/admin/stats`, {
           headers: { Authorization: `Bearer ${token}` },
         });
         const data = await res.json();
         setStats(data);
       } else if (activeTab === 'products') {
-        const res = await fetch('http://localhost:5000/api/products');
+        const res = await fetch(`${API_URL}/products`);
         const data = await res.json();
         setProducts(data);
       } else if (activeTab === 'orders') {
-        const res = await fetch('http://localhost:5000/api/admin/orders', {
+        const res = await fetch(`${API_URL}/admin/orders`, {
           headers: { Authorization: `Bearer ${token}` },
         });
         const data = await res.json();
@@ -57,8 +58,8 @@ const AdminPanel = ({ onNavigate }) => {
     try {
       const method = editingProduct ? 'PUT' : 'POST';
       const url = editingProduct
-        ? `http://localhost:5000/api/products/${editingProduct._id}`
-        : 'http://localhost:5000/api/products';
+? `${API_URL}/products/${editingProduct._id}`
+    : `${API_URL}/products`;
 
       const res = await fetch(url, {
         method,
@@ -84,7 +85,7 @@ const AdminPanel = ({ onNavigate }) => {
     if (!window.confirm('¿Estás seguro de eliminar este producto?')) return;
 
     try {
-      const res = await fetch(`http://localhost:5000/api/products/${id}`, {
+      const res = await fetch(`${API_URL}/products/${id}`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${token}` },
       });
@@ -99,7 +100,7 @@ const AdminPanel = ({ onNavigate }) => {
 
   const handleUpdateOrderStatus = async (orderId, status) => {
     try {
-      const res = await fetch(`http://localhost:5000/api/admin/orders/${orderId}/status`, {
+      const res = await fetch(`${API_URL}/admin/orders/${orderId}/status`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',

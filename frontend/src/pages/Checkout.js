@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
+import API_URL from '../config';
 
 const Checkout = ({ onNavigate }) => {
   const { cart, total, clearCart } = useCart();
@@ -20,7 +21,7 @@ const Checkout = ({ onNavigate }) => {
     try {
       const token = localStorage.getItem('token');
 
-      const res = await fetch('http://localhost:5000/api/payment/create-preference', {
+      const res = await fetch(`${API_URL}/payment/create-preference`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

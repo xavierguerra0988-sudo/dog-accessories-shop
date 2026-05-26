@@ -12,9 +12,8 @@ import Checkout from './pages/Checkout';
 import PaymentSuccess from './pages/PaymentSuccess';
 import AdminPanel from './pages/AdminPanel';
 import WhatsAppButton from './components/WhatsAppButton';
+import API_URL from './config';
 import './App.css';
-
-const API_URL = 'http://localhost:5000/api';
 
 function AppContent() {
   const [page, setPage] = useState('home');

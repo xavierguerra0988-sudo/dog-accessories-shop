@@ -7,7 +7,10 @@ const app = express();
 
 connectDatabase();
 
-app.use(cors());
+app.use(cors({
+  origin: ['http://localhost:3000', 'https://pawparadise.vercel.app', 'https://dog-accessories-shop.onrender.com'],
+  credentials: true,
+}));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
